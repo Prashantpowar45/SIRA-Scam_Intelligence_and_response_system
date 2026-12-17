@@ -294,6 +294,16 @@ SIRA/
 
 ---
 
+## ML evaluation and research
+
+- Related resource: [SIRA-200 dataset](https://github.com/Prashantpowar45/SIRA-200-Dataset) (200 structured records).
+- The [FastAPI backend](sira-backend/main.py) combines LLM intent scoring and heuristic signals, includes IsolationForest-related components, and extracts entities with regex and spaCy.
+- Recommended experiment: compare the ensemble with an LLM-only baseline and a traditional text classifier on a held-out labeled dataset. Report confusion matrix, precision, recall, macro F1 and false-positive rate.
+- Evaluate performance separately by language; avoid placing examples from the same scam template in both training and test sets.
+- The confidence score is not necessarily a calibrated probability. Treat automated detection as a warning, not proof of fraud.
+
+No independent benchmark is claimed by this section. Use synthetic or redacted examples for demonstrations.
+
 ## 🚧 Known Limitations & Future Work
 
 - The **GNN score** is currently a heuristic placeholder; a full graph neural network will be integrated in a future release.
